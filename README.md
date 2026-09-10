@@ -21,7 +21,7 @@ in `src/config.py`, the `CAMERA_INTRINSIC_MATRIX` and `CAMERA_DISTORTION_COEFFIC
 * The rectified left image will be displayed on screen, alongside a reconstructed 3D point cloud. Click and drag the point cloud to change perspective. 
 * If insufficient depth information can be extracted from the two images, either an exception may be raised or the resulting 3D point cloud may be distorted. 
 
-# Tips for use: 
+## Tips for use: 
 * Ensure that the scene, lighting, etc, does not change between capturing images, and is similar to what was captured during camera calibration. 
 * Pick feature-dense subjects with a lot of detail. Plain, featureless surfaces cannot be used for feature matching and will yield poor results. 
 * Try to capture images of relatively "flat" scenes, e.g. an object against a flat wall
