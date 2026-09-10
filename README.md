@@ -1,6 +1,6 @@
 # Stereo 3D Reconstruction using OpenCV
 
-This repo demonstrates dense-stereo 3D reconstruction using OpenCV.
+This repo demonstrates dense-stereo 3D reconstruction using OpenCV. The goal is to generate a point cloud approximating a 3D scene, based on two 2D images.
 
 ## Setup
 Ensure that the [uv package manager](https://docs.astral.sh/uv/) is installed on your system. Clone this repo and cd into it, and then install dependencies by running `uv sync`.
