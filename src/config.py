@@ -28,6 +28,12 @@ class Config:
     # somewhere in the 3..11 range
     BLOCK_SIZE = 3
 
+    # How far behind the closest point a point may sit and still be drawn,
+    # measured in baseline units rather than metres because the essential matrix
+    # leaves the baseline length unknown. Trims the background away so the
+    # subject fills the plot instead of being squashed against the near edge.
+    MAX_DEPTH = 10.0
+
     # Most points drawn in the rotatable 3D view. Matplotlib redraws every point
     # on each mouse drag, so raising this trades smooth rotation for detail
     POINT_CLOUD_MAX_POINTS = 50000

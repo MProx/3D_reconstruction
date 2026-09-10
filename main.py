@@ -425,6 +425,30 @@ class App:
         )
         return points_3d, usable_pixels
 
+    def clip_to_max_depth(
+        self, depth: np.ndarray, in_range: np.ndarray
+    ) -> np.ndarray:
+        """Drop points sitting more than MAX_DEPTH behind the closest one.
+
+        The cut is measured from the nearest surviving point rather than from
+        the camera because the baseline length is unrecoverable, so the same
+        distance from the camera means something different in every capture.
+        Measuring from the subject makes one MAX_DEPTH work across captures.
+
+        Returns a fresh mask rather than editing the one it was given, so
+        callers cannot end up holding a stale copy.
+        """
+        nearest_depth = depth[in_range].min()
+        depth_cutoff = nearest_depth + self.cfg.MAX_DEPTH
+        within_max_depth = in_range & (depth <= depth_cutoff)
+
+        self.logger.log(
+            f"Closest point at {nearest_depth:.2f} baseline units, keeping the "
+            f"{int(within_max_depth.sum())} of {int(in_range.sum())} points within "
+            f"MAX_DEPTH={self.cfg.MAX_DEPTH:.2f} of it"
+        )
+        return within_max_depth
+
     def plot_point_cloud(
         self,
         rectified_left: MatLike,
@@ -438,6 +462,10 @@ class App:
             depth[usable_pixels], self.DEPTH_PERCENTILES
         )
         in_range = usable_pixels & (depth >= near_clip) & (depth <= far_clip)
+
+        # Thin the cloud only after the far points are gone, so the budget is
+        # spent on the subject rather than on background that will not be drawn
+        in_range = self.clip_to_max_depth(depth, in_range)
         rows, cols = np.nonzero(in_range)
 
         # Matplotlib redraws every point on each mouse drag, so thin the cloud
